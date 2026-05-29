@@ -1,0 +1,26 @@
+#!/bin/bash
+# 快速标注器启动器
+# .app 所在位置: 发布包/快速标注器.app/Contents/MacOS/launcher
+# 发布包目录 = .app 的上级目录
+
+APP_DIR="$(cd "$(dirname "$0")/../../.." && pwd)"
+cd "$APP_DIR"
+
+# 检查 Python3
+if ! command -v python3 &> /dev/null; then
+    osascript -e "display dialog \"需要安装 Python 组件，点击「安装」即可。\n安装完成后请重新打开此应用。\" buttons {\"安装\"} default button \"安装\" with title \"快速标注器\" with icon note"
+    bash "$APP_DIR/setup.command"
+    exit 0
+fi
+
+# 检查依赖
+python3 -c "import requests, openpyxl, playwright" 2>/dev/null
+if [ $? -ne 0 ]; then
+    osascript -e "display dialog \"首次使用需要安装依赖组件（约5分钟）。\n点击「安装」开始。\" buttons {\"安装\"} default button \"安装\" with title \"快速标注器\" with icon note"
+    bash "$APP_DIR/setup.command"
+    exit 0
+fi
+
+# 启动
+open -a Terminal "$APP_DIR"
+osascript -e "tell application \"Terminal\" to do script \"cd '$APP_DIR' && clear && python3 annotate_terminal.py; read -p '按回车键关闭窗口...'\""

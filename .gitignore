@@ -1,0 +1,27 @@
+# Excel 数据文件（含敏感数据）
+*.xlsx
+*.xls
+
+# 备份
+*_backup_*
+
+# 敏感/临时文件
+doubao_login.json
+progress.json
+
+# macOS
+.DS_Store
+__pycache__/
+*.pyc
+
+# 发布包 zip（发布时单独上传）
+快速标注器_分发包.zip
+
+# IDE
+.vscode/
+.idea/
+
+# Python
+*.egg-info/
+dist/
+build/
